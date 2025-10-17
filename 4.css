@@ -1,0 +1,77 @@
+*{padding:0;
+ margin:0;
+}
+body{
+background-image: url('https://tse1.mm.bing.net/th?id=OIP.s_EptZoNwCl4Nk4MOMSekwHaCx&pid=Api&rs=1&c=1&qlt=95&w=297&h=111');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+.menu-bar{
+background:rgb(100,0,0);
+text-align:center;
+}
+.menu-bar ul{
+display:inline-flex;
+list-style:none;
+color:#fff;
+}
+.menu-bar ul li{
+width:120px;
+margin:15px; 
+padding:15px;
+}
+.menu-bar ul li a{
+text-decoration:none;
+color:#fff;
+}
+.active,.menu-bar ul li:hover{
+background:#2bab0d;
+border-radius: 3px;
+}
+.menu-bar .fa{
+margin-right:8px;
+}
+.sub-menu-1{
+display:none;}
+<style type="text/css">* {cursor: url(https://cur.cursors-4u.net/nature/nat-11/nat1002.cur), auto !important;}</style><a href="https://www.cursors-4u.com/cursor/2012/01/26/starry-sun.html" target="_blank" title="Starry Sun"><img src="https://cur.cursors-4u.net/cursor.png" border="0" alt="Starry Sun" style="position:absolute; top: 0px; right: 0px;" /></a>
+
+.menu-bar ul li:hover .sub-menu-1{
+display:block;
+position:absolute;
+background-color:rgb(100,0,0);
+margin-top:15px;
+margin-left:-15px;
+}
+.menu-bar ul li:hover .sub-menu-1 ul{
+display: block;
+margin: 10px;
+}
+.menu-bar ul li:hover .sub-menu-1 li{
+width:150px;
+padding:10px;
+border-bottom:1px dotted #fff;
+background:transparent;
+border-radius:0;
+text-align:left;}
+.menu-bar ul li:hover .sub-menu-1 li:last-child{
+border-bottom:none}
+.menu-bar ul li:hover .sub-menu-1 li a:hover
+{color:#b2f008;
+}
+.fa-angle-right{
+  float:right;
+}
+.sub-menu-2{
+ display:none;
+}
+.hover-me:hover .sub-menu-2{
+position:absolute;
+display:block;
+margin-top:-40px;
+margin-left:140px;
+background:rgb(100,0,0);
+}
+

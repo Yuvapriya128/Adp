@@ -1,0 +1,19 @@
+<html>
+<body>
+<h1 id="ab"></h1>
+<script>
+
+function showTime(){
+var d=new Date();
+var h=d.setHours(0);
+var m=d.setMinutes(0);
+var s=d.setSeconds(0);
+var hh=d.getHours();
+var mm=d.getMinutes();
+var ss=d.getSeconds();
+document.getElementById("ab").innerHTML=hh+":"+mm+":"+ss;
+setTimeout(showTime,1000)}
+showTime();
+</script>
+</body>
+</html>

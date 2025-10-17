@@ -1,0 +1,226 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+  }
+
+  .image-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .image-box {
+    width: 180px;
+    height: 180px;
+    border: 2px solid #aaaaaa;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Add position relative to enable absolute positioning inside */
+    overflow: hidden; /* Hide any overflow caused by positioning */
+    cursor: move; /* Show draggable cursor */
+  }
+
+  .image-box span {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .image {
+    width: 150px;
+    height: 150px;
+    border: 2px solid #aaaaaa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Add position relative to enable absolute positioning inside */
+    overflow: hidden; /* Hide any overflow caused by positioning */
+    cursor: move; /* Show draggable cursor */
+  }
+
+  .image span {
+    position: absolute;
+    bottom: -20px; /* Initial position below the image */
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    transition: bottom 0.3s ease; /* Add transition to smoothly animate the change */
+  }
+
+  .image img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .success {
+    background-color: #d4edda;
+    border-color: #155724;
+    color: #155724;
+  }
+
+  .error {
+    background-color: #f8d7da;
+    border-color: #721c24;
+    color: #721c24;
+  }
+
+  .result-container {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+
+</style>
+<script>
+const correctOrder = ["drag2", "drag1", "drag3", "drag6", "drag4", "drag5"];
+
+function allowDrop(ev) {
+  ev.preventDefault();
+}
+
+function drag(ev) {
+  ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function drop(ev) {
+  ev.preventDefault();
+  const data = ev.dataTransfer.getData("text");
+  ev.target.appendChild(document.getElementById(data));
+  // Move the text back to its original position when dropped
+  const imageContainer = document.getElementById(data).parentNode;
+  const textElement = imageContainer.querySelector("span");
+  textElement.style.bottom = "-20px";
+}
+
+function checkAllPositions() {
+  const dropZones = document.querySelectorAll(".image-box");
+  let allCorrect = true;
+
+  dropZones.forEach((dropZone, index) => {
+    const imageElement = dropZone.firstElementChild;
+    const imageId = imageElement.id;
+    const dropZoneId = dropZone.id;
+
+    const expectedPosition = correctOrder.findIndex((id) => id === imageId);
+    const actualPosition = Number(dropZoneId.slice(-1)) - 1;
+    
+    if (expectedPosition === actualPosition) {
+      showResult(imageId, "success");
+    } else {
+      showResult(imageId, "error");
+      allCorrect = false;
+    }
+  });
+
+  if (allCorrect) {
+    const resultDiv = document.getElementById("result");
+    resultDiv.textContent = "All images are in the correct positions!";
+    const correctOrderElement = document.getElementById("correct-order");
+    correctOrderElement.textContent = "";
+  }
+}
+
+function showResult(imageId, resultClass) {
+  const imageElement = document.getElementById(imageId);
+  const resultDiv = document.getElementById("result");
+  const correctOrderElement = document.getElementById("correct-order");
+
+  imageElement.classList.remove("success", "error");
+  imageElement.classList.add(resultClass);
+
+  if (resultClass === "error") {
+    resultDiv.textContent = "Incorrect position! Try again.";
+    correctOrderElement.textContent = "Correct order: " + correctOrder.join(" → ");
+  } else {
+    resultDiv.textContent = "Image is in the correct position!";
+    correctOrderElement.textContent = "";
+  }
+}
+</script>
+</head>
+<body>
+
+  <p>Drag the images into the respective rectangles:</p>
+
+  <div class="image-container">
+    <div id="div1" class="image-box" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <span>RAINY</span>
+    </div>
+    <div id="div2" class="image-box" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <span>STORMY</span>
+    </div>
+    <div id="div3" class="image-box" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <span>SUNNY</span>
+    </div>
+    <div id="div4" class="image-box" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <span>WINDY</span>
+    </div>
+    <div id="div5" class="image-box" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <span>WINTER</span>
+    </div>
+    <div id="div6" class="image-box" ondrop="drop(event)" ondragover="allowDrop(event)">
+      <span>CLOUDY</span>
+    </div>
+  </div>
+
+  <br>
+
+  <div class="image-container">
+    <div class="image" id="drag1" draggable="true" ondragstart="drag(event)">
+      <span>RAINY</span>
+      <img src="documents/rainy.jpg" draggable="false">
+    </div>
+    <div class="image" id="drag2" draggable="true" ondragstart="drag(event)">
+      <span>STORMY</span>
+      <img src="documents/stormy.jpg" draggable="false">
+    </div>
+    <div class="image" id="drag3" draggable="true" ondragstart="drag(event)">
+      <span>SUNNY</span>
+      <img src="documents/sunny.jpg" draggable="false">
+    </div>
+    <div class="image" id="drag4" draggable="true" ondragstart="drag(event)">
+      <span>WINDY</span>
+      <img src="documents/windy.jpg" draggable="false">
+    </div>
+    <div class="image" id="drag5" draggable="true" ondragstart="drag(event)">
+      <span>WINTER</span>
+      <img src="documents/winter.jpg" draggable="false">
+    </div>
+    <div class="image" id="drag6" draggable="true" ondragstart="drag(event)">
+      <span>CLOUDY</span>
+      <img src="documents/cloudy.jpg" draggable="false">
+    </div>
+  </div>
+
+  <div class="result-container">
+    <div id="result"></div>
+    <div id="correct-order"></div>
+    <button onclick="checkAllPositions()">Check</button>
+  </div>
+</body>
+</html>

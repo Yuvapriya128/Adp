@@ -1,0 +1,102 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+<style>
+        .getData {
+            width: 100px;
+            height: 150px;
+            padding: 10px;
+            border: 1px solid #4f4d4d;
+        }
+body{
+background:url('documents/back4.jpg');
+background-size:cover;
+background-position:fixed;
+color:black;
+}
+div
+{
+float:left;
+margin:30px;
+display:block;
+}
+#wrapper{
+width:100%;
+margin:auto;
+}
+#ques{
+width:900px;
+height:400px;
+text-align:center;
+}
+</style>
+
+<script>
+        function allowDrop(event) {
+            event.preventDefault();
+        }
+
+ 
+
+        function drag(event) {
+            event.dataTransfer.setData("text", event.target.id);
+        }
+
+ 
+
+        function drop(event) {
+            event.preventDefault();
+            var draggedId = event.dataTransfer.getData("text");
+            var draggedImage = document.getElementById(draggedId);
+            var targetDropZone = event.target;
+
+ 
+
+            // Check if the dragged image matches the target drop zone
+            if (targetDropZone.dataset.acceptedId === draggedId) {
+                targetDropZone.appendChild(draggedImage);
+            } else {
+                console.log("Invalid match. Please try again.");
+            }
+        }
+</script>
+</head>
+
+ 
+
+<body>
+<div id="wrapper">
+<h3>PRACTICE-Drag the correct MEASUREMENT into the matching box:</h3>
+<div id="ques">
+<div  class="getData" data-accepted-id="a" ondrop="drop(event)" ondragover="allowDrop(event)"><span style="font-size:15px;">KILOGRAM</span></div>
+
+<div class="getData" data-accepted-id="d" ondrop="drop(event)" ondragover="allowDrop(event)"><span style="font-size:15px;">GRAMS</span></div>
+
+<div class="getData" data-accepted-id="c" ondrop="drop(event)" ondragover="allowDrop(event)"><span style="font-size:15px;">LITRE</span></div>
+
+<div class="getData" data-accepted-id="g" ondrop="drop(event)" ondragover="allowDrop(event)"><span style="font-size:15px;">KELVIN</span></div>
+
+<div class="getData" data-accepted-id="f" ondrop="drop(event)" ondragover="allowDrop(event)"><span style="font-size:15px;">HOUR(MIN,SEC)</span></div>
+
+<div class="getData" data-accepted-id="b" ondrop="drop(event)" ondragover="allowDrop(event)"><span style="font-size:15px;">KILOMETER</span></div>
+
+<div class="getData" data-accepted-id="e" ondrop="drop(event)" ondragover="allowDrop(event)"><span style="font-size:15px;">AMPERE</span></div>
+</div>
+
+<div id="ans">
+<img id="a" src="Mkilo.jpg" draggable="true" ondragstart="drag(event)" width="100" height="100">
+<img id="b" src="Mkm.jpg" draggable="true" ondragstart="drag(event)" width="100" height="100">
+<img id="c" src="Mliter.jpg" draggable="true" ondragstart="drag(event)" width="100" height="100">
+<img id="d" src="Mgram.jpg" draggable="true" ondragstart="drag(event)" width="100" height="100">
+<img id="e" src="Mampere.jpg" draggable="true" ondragstart="drag(event)" width="100" height="100">
+<img id="f" src="M6.jpg" draggable="true" ondragstart="drag(event)" width="100" height="100">
+<img id="g" src="Mtemp.jpg" draggable="true" ondragstart="drag(event)" width="100" height="100">
+</div>
+</div>
+</body>
+</html"
+
+ 
+
+</html>

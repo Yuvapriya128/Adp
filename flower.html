@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<body>
+<form>
+<h1> 1) Select the flower name</h1>
+<img src="copper.jpg" width="200px" height="200 px">
+<br><input id="b" type="checkbox" value="1">Dora<br>
+<input id="c" type="checkbox" value="0">Rose<br>
+<input id="d" type="checkbox" value="0">Jasmine<br>
+<input id="e" type="checkbox" value="0">lily<br>
+<h1> 1) Select the flower name</h1>
+<img src="mercury.jpg" width="200px" height="200 px">
+<br><input id="b" type="checkbox" value="1">Dora<br>
+<input id="c" type="checkbox" value="0">Rose<br>
+<input id="d" type="checkbox" value="0">Jasmine<br>
+<input id="e" type="checkbox" value="0">lily<br>
+<button type="button" onclick="fn()" >click</button>
+</form>
+<script>
+function fn()
+{
+
+let sum=0;
+if(b.checked)
+{
+sum+=Number(b.value);
+
+}
+if(c.checked)
+{
+sum+=Number(c.value);
+}
+if(d.checked)
+{
+sum+=Number(d.value);
+
+}
+if(e.checked)
+{
+sum+=Number(e.value);
+}
+document.write("TOTAL COST OF ORDERED ITEMS="+sum);
+}
+</script>
+</body>
+</html> 

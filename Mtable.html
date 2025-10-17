@@ -1,0 +1,194 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <style>
+body{
+background:url('documents/back3.jpg');
+color:black;
+font-weight:bold;
+}
+        table {
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        input[type="number"] {
+            width: 50px;
+            text-align: center;
+        }
+    .content{
+     max-width:500px;
+     margin:auto;
+}
+    
+    </style>
+</head>
+
+<body>
+<div class="content"
+    <h1>Multiplication Table Practice</h1><br><br>
+    <table>
+        <tr>
+            <th>Multiplication</th>
+            <th>Your Answer</th>
+        </tr>
+        <caption>9 Multiplication Table<caption>
+        <tr>
+            <td>9 x 1</td>
+            <td><input type="number" id="ans_9x1" /></td>
+        </tr>
+        <tr>
+            <td>9 x 2</td>
+            <td><input type="number" id="ans_9x2" /></td>
+        </tr>
+        <tr>
+            <td>9 x 3</td>
+            <td><input type="number" id="ans_9x3" /></td>
+        </tr>
+        <tr>
+            <td>9 x 4</td>
+            <td><input type="number" id="ans_9x4" /></td>
+        </tr>
+        <tr>
+            <td>9 x 5</td>
+            <td><input type="number" id="ans_9x5" /></td>
+        </tr>
+        <tr>
+            <td>9 x 6</td>
+            <td><input type="number" id="ans_9x6" /></td>
+        </tr>
+        <tr>
+            <td>9 x 7</td>
+            <td><input type="number" id="ans_9x7" /></td>
+        </tr>
+        <tr>
+            <td>9 x 8</td>
+            <td><input type="number" id="ans_9x8" /></td>
+        </tr>
+        <tr>
+            <td>9 x 9</td>
+            <td><input type="number" id="ans_9x9" /></td>
+        </tr>
+        <tr>
+            <td>9 x 10</td>
+            <td><input type="number" id="ans_9x10" /></td>
+        </tr>
+    </table>
+<br>
+<br>
+   <table>
+
+        <caption>10 Multiplication Table </caption>
+        <tr>
+            <th>Multiplication</th>
+            <th>Your Answer</th>
+        </tr>
+        <tr>
+            <td>10 x 1</td>
+            <td><input type="number" id="ans_10x1" /></td>
+        </tr>
+        <tr>
+            <td>10 x 2</td>
+            <td><input type="number" id="ans_10x2" /></td>
+        </tr>
+        <tr>
+            <td>10 x 3</td>
+            <td><input type="number" id="ans_10x3" /></td>
+        </tr>
+        <tr>
+            <td>10 x 4</td>
+            <td><input type="number" id="ans_10x4" /></td>
+        </tr>
+        <tr>
+            <td>10 x 5</td>
+            <td><input type="number" id="ans_10x5" /></td>
+        </tr>
+        <tr>
+            <td>10 x 6</td>
+            <td><input type="number" id="ans_10x6" /></td>
+        </tr>
+        <tr>
+            <td>10 x 7</td>
+            <td><input type="number" id="ans_10x7" /></td>
+        </tr>
+        <tr>
+            <td>10 x 8</td>
+            <td><input type="number" id="ans_10x8" /></td>
+        </tr>
+        <tr>
+            <td>10 x 9</td>
+            <td><input type="number" id="ans_10x9" /></td>
+        </tr>
+        <tr>
+            <td>10 x 10</td>
+            <td><input type="number" id="ans_10x10" /></td>
+        </tr>        
+    </table>
+    <br>
+    <button onclick="calculateScore()">Submit</button>
+    <p>Your Score: <span id="score">-</span></p>
+</div>
+
+    <script>
+        function calculateScore() {
+            let score = 0;
+            // 9 Multiplication Table
+            const ans_9x1 = parseInt(document.getElementById('ans_9x1').value);
+            const ans_9x2 = parseInt(document.getElementById('ans_9x2').value);
+            const ans_9x3 = parseInt(document.getElementById('ans_9x3').value);
+            const ans_9x4 = parseInt(document.getElementById('ans_9x4').value);
+            const ans_9x5 = parseInt(document.getElementById('ans_9x5').value);
+            const ans_9x6 = parseInt(document.getElementById('ans_9x6').value);
+            const ans_9x7 = parseInt(document.getElementById('ans_9x7').value);
+            const ans_9x8 = parseInt(document.getElementById('ans_9x8').value);
+            const ans_9x9 = parseInt(document.getElementById('ans_9x9').value);
+            const ans_9x10 = parseInt(document.getElementById('ans_9x10').value);
+            // 10 Multiplication Table
+            const ans_10x1 = parseInt(document.getElementById('ans_10x1').value);
+            const ans_10x2 = parseInt(document.getElementById('ans_10x2').value);
+              const ans_10x3 = parseInt(document.getElementById('ans_10x3').value);
+            const ans_10x4 = parseInt(document.getElementById('ans_10x4').value);
+            const ans_10x5 = parseInt(document.getElementById('ans_10x5').value);
+            const ans_10x6 = parseInt(document.getElementById('ans_10x6').value);
+            const ans_10x7 = parseInt(document.getElementById('ans_10x7').value);
+            const ans_10x8 = parseInt(document.getElementById('ans_10x8').value);
+            const ans_10x9 = parseInt(document.getElementById('ans_10x9').value);
+            const ans_10x10 = parseInt(document.getElementById('ans_10x10').value);
+          
+            if (ans_9x1 === 9) score++;
+            if (ans_9x2 === 18) score++;
+            if (ans_9x3 === 27) score++;
+            if (ans_9x4 === 36) score++;
+            if (ans_9x5 === 45) score++;
+            if (ans_9x6 === 54) score++;
+            if (ans_9x7 === 63) score++;
+            if (ans_9x8 === 72) score++;
+            if (ans_9x9 === 81) score++;
+            if (ans_9x10 === 90) score++;          
+
+            if (ans_10x1 === 10) score++;
+            if (ans_10x2 === 20) score++;
+            if (ans_10x3 === 30) score++;
+            if (ans_10x4 === 40) score++;
+            if (ans_10x5 === 50) score++;
+            if (ans_10x6 === 60) score++;
+            if (ans_10x7 === 70) score++;
+            if (ans_10x8 === 80) score++;
+            if (ans_10x9 === 90) score++;
+            if (ans_10x19=== 100) score++;
+
+            document.getElementById('score').innerText = score;
+        }
+    </script>
+</body>
+
+</html>

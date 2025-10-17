@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<title>match sample</title>
+<link rel="stylesheet" href="Eyoungcss.css">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.14.0/css/all.css"
+ integrity="sha384-HzLeBuhoNPvSl5KYnjx0BT+WB0QEEqLprO+NBkkk5gbc67FTaL7XIGa2w1L0Xbgc" crossorigin="anonymous">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="Eyoungjs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+</head>
+<div class="content">
+<body class="greenTheme q-c-dark-secondary">
+  <h1 >Match the correct translations</h1>
+  
+
+  <div id="dragQuestion" class="linkingQuestion">
+    <ul id="dragUL">
+      <li><img src="cow.jpg" width="100" height="100" alt="dog"><div id="1-draggable"    class="dragElement" draggable="true"><i class="far fa-circle"></i></div></li>
+      <li><img src="dog.jpg" width="100" height="100" alt="rose"><div id="2-draggable"         class="dragElement" draggable="true"><i class="far fa-circle"></i></div></li>
+      <li><img src="cat.jpg" width="100" height="100" alt="rose"><div id="3-draggable"      class="dragElement" draggable="true"><i class="far fa-circle"></i></div></li>
+      <li><img src="fox.jpg" width="100" height="100" alt="rose"><div id="4-draggable"    class="dragElement" draggable="true"><i class="far fa-circle"></i></div></li>  
+      <li><img src="horse.jpg" width="100" height="100" alt="rose"><div id="5-draggable"  class="dragElement" draggable="true"><i class="far fa-circle"></i></div></li>
+      <li><img src="lion.jpg" width="100" height="100" alt="dog"><div id="6-draggable"    class="dragElement" draggable="true"><i class="far fa-circle"></i></div></li>
+      <li><img src="tiger.jpg" width="100" height="100" alt="rose"><div id="7-draggable"         class="dragElement" draggable="true"><i class="far fa-circle"></i></div></li>
+      <li><img src="pig.jpg" width="100" height="100" alt="rose"><div id="8-draggable"      class="dragElement" draggable="true"><i class="far fa-circle"></i></div></li>
+      <li><img src="elephant.jpg" width="100" height="100" alt="rose"><div id="9-draggable"    class="dragElement" draggable="true"><i class="far fa-circle"></i></div></li>  
+      <li><img src="deer.jpg" width="100" height="100" alt="rose"><div id="10-draggable"  class="dragElement" draggable="true"><i class="far fa-circle"></i></div></li> 
+   </ul>
+    <div class="canvasWrapper">
+      <canvas id="canvas"></canvas>
+      <canvas id="canvasTemp"></canvas>
+    </div>
+    <ul id="dropUL">
+      <li><div id="1-dropzone"  onclick="clearPath(event)" class="dragElement dropElement"> <i class="far fa-circle"></i> <img src="documents\babyhorse.jpg" width="100" height="100"></div></li><br>
+      <li><div id="2-dropzone"  onclick="clearPath(event)" class="dragElement dropElement"> <i class="far fa-circle"></i> <img src="documents\babydeer.jpg" width="100" height="100"></div></li>
+      <li><div id="3-dropzone"  onclick="clearPath(event)" class="dragElement dropElement"> <i class="far fa-circle"></i> <img src="documents\babypig.jpg" width="100" height="100"></div></li>
+      <li><div id="4-dropzone"  onclick="clearPath(event)" class="dragElement dropElement"> <i class="far fa-circle"></i> <img src="documents\babyfox.jpg" width="100" height="100"></div></li>
+      <li><div id="5-dropzone"  onclick="clearPath(event)" class="dragElement dropElement"> <i class="far fa-circle"></i> <img src="documents\eleCalf.jpg" width="100" height="100"></div></li>
+      <li><div id="6-dropzone"  onclick="clearPath(event)" class="dragElement dropElement"> <i class="far fa-circle"></i> <img src="documents\kitten.jpg" width="100" height="100"></div></li>
+      <li><div id="7-dropzone"  onclick="clearPath(event)" class="dragElement dropElement"> <i class="far fa-circle"></i> <img src="documents\babytiger.jpg" width="100" height="100"></div></li>
+      <li><div id="8-dropzone"  onclick="clearPath(event)" class="dragElement dropElement"> <i class="far fa-circle"></i> <img src="documents\puppy.jpg" width="100" height="100"></div></li>
+      <li><div id="9-dropzone"  onclick="clearPath(event)" class="dragElement dropElement"> <i class="far fa-circle"></i> <img src="documents\calf.jpg" width="100" height="100"></div></li>
+      <li><div id="10-dropzone" onclick="clearPath(event)" class="dragElement dropElement"> <i class="far fa-circle"></i> <img src="documents\lioncub.jpg" width="100" height="100"></div></li>
+      
+
+    </ul>
+  </div>
+
+   <button class="button" onclick="Correction()"><span>CORRECT</span></button>
+</div>
+
+</body>
+</html>

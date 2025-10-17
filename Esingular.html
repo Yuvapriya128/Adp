@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENG-SINGULAR & PLURAL</title>
+ <style>body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  font-size:20px;
+  color:red;
+  margin: 0;
+  padding: 0;
+  background: url('documents/back2.jpg');
+  background-repeat:no-repeat;
+  background-size:cover;
+ background-attachment:fixed;
+  background-position:center;
+}
+
+.quiz-container {
+  max-width: 600px;
+  margin: 50px auto;
+  border: 2px solid #ccc;
+  padding: 20px;
+  border-radius:5px;
+}
+
+.question-container {
+  margin-bottom: 20px;
+}
+
+#question-image {
+  width: 500px;
+ height: 300px;
+}
+
+.options-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 10px;
+}
+
+label {
+  display: block;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  margin-top: 20px;
+  border-radius:5px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+</style>
+</head>
+<body>
+  <div class="quiz-container">
+   <h1>SINGULAR AND PLURAL</h1>
+    <p>Find opposite to the image</p>
+    <div class="question-container">
+      <img id="question-image" src="" alt="Question Image">
+    </div>
+    <div class="options-container">
+      <label><input type="radio" name="option" value="0"> <span class="option-text"></span></label>
+      <label><input type="radio" name="option" value="1"> <span class="option-text"></span></label>
+      <label><input type="radio" name="option" value="2"> <span class="option-text"></span></label>
+      <label><input type="radio" name="option" value="3"> <span class="option-text"></span></label>
+    </div>
+    <button onclick="checkAnswer()">Submit</button>
+  </div>
+  <script >const quizData = [
+  {
+    questionImage: 'mouse.jpg',
+    options: ['Mice', 'Mouse', 'Mouses', 'Mices'],
+    correctOptions: [0] 
+  },
+{
+    questionImage: 'sock.jpg',
+    options: ['Sock', 'Sice', 'Sockes', 'Sockies'],
+    correctOptions: [0] 
+  },
+  {
+    questionImage: 'deer.jpg',
+    options: ['deer', 'Deers', 'Deer', 'deers'],
+    correctOptions: [2] 
+  },
+{
+    questionImage: 'teeth.jpg',
+    options: ['Tooth', 'tooth', 'teeth', 'Teeth'],
+    correctOptions: [0] 
+  },
+  {
+    questionImage: 'geese.jpg',
+    options: ['Gooses', 'gice', 'geese', 'Goose'],
+    correctOptions: [3] 
+  },
+
+  {
+    questionImage: 'feet.jpg',
+    options: ['Foot', 'foot', 'feet', 'Foots'],
+    correctOptions: [0] 
+  },
+{
+    questionImage: 'lion.jpg',
+    options: ['Lions', 'Lioness', 'lion', 'Lion'],
+    correctOptions: [0] 
+  },
+  {
+    questionImage: 'M3.jpg',
+    options: ['Clock', 'Clockes', 'Clocks', 'Clice'],
+    correctOptions: [2] 
+  },
+{
+    questionImage: 'leaf.jpg',
+    options: ['Leaves', 'Leaf', 'Leave', 'Lees'],
+    correctOptions: [0] 
+  },
+  {
+    questionImage: 'calf.jpg',
+    options: ['calfes', 'calies', 'Calf', 'Calves'],
+    correctOptions: [3] 
+  },
+ 
+];
+
+let currentQuestion = 0;
+const totalQuestions = quizData.length;
+let score = 0;
+
+function loadQuestion() {
+  const questionImage = document.getElementById('question-image');
+  questionImage.src = quizData[currentQuestion].questionImage;
+
+  const optionLabels = document.querySelectorAll('.option-text');
+  for (let i = 0; i < optionLabels.length; i++) {
+    optionLabels[i].textContent = quizData[currentQuestion].options[i];
+  }
+}
+
+function checkAnswer() {
+  const selectedOptions = document.querySelectorAll('input[name="option"]:checked');
+  let selectedOptionIndexes = [];
+  selectedOptions.forEach(option => {
+    selectedOptionIndexes.push(parseInt(option.value));
+  });
+
+  const correctOptions = quizData[currentQuestion].correctOptions;
+  const isCorrect = selectedOptionIndexes.length === correctOptions.length &&
+    selectedOptionIndexes.every(index => correctOptions.includes(index));
+
+  if (isCorrect) {
+    score++;
+  }
+
+  currentQuestion++;
+  if (currentQuestion < totalQuestions) {
+    loadQuestion();
+    clearOptions();
+  } else {
+    showResult();
+  }
+}
+
+function clearOptions() {
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+  checkboxes.forEach(checkbox => {
+    checkbox.checked = false;
+  });
+}
+
+function showResult() {
+  const quizContainer = document.querySelector('.quiz-container');
+  quizContainer.innerHTML = `<h2>Quiz completed!</h2>
+                              <p>Your score: ${score} out of ${totalQuestions}</p>`;
+}
+
+// Start the quiz when the page loads
+window.addEventListener('load', () => {
+  loadQuestion();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATHS-TIME</title>
+
+</head>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  font-size:30px;
+  color:black;
+  margin: 0;
+  padding: 0;
+  background: url('documents/background.jpg');
+  background-repeat:no-repeat;
+  background-size:contain;
+ background-attachment:fixed;
+  background-position:center;
+}
+
+.quiz-container {
+  max-width: 600px;
+  margin: 50px auto;
+  border: 2px solid #ccc;
+  padding: 20px;
+  border-radius:5px;
+}
+
+.question-container {
+  margin-bottom: 20px;
+}
+
+#question-image {
+  width: 150px;
+  height: 150px;
+  
+}
+
+.options-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 10px;
+}
+
+label {
+  display: block;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  margin-top: 20px;
+  border-radius:5px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+
+</style>
+<body>
+
+  <div class="quiz-container">
+    <h1>TIME</h1>
+    <div class="question-container">
+      <img id="question-image" src="" alt="Question Image">
+    </div>
+    <div class="options-container">
+      <label><input type="radio" name="option" value="0"> <span class="option-text"></span></label>
+      <label><input type="radio" name="option" value="1"> <span class="option-text"></span></label>
+      <label><input type="radio" name="option" value="2"> <span class="option-text"></span></label>
+      <label><input type="radio" name="option" value="3"> <span class="option-text"></span></label>
+    </div>
+    <button onclick="checkAnswer()">Submit</button>
+  </div>
+  <script src="samp4js.js"></script>
+</body>
+</html>
